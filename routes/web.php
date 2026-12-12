@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PemainController;
+use App\Http\Controllers\JadwalController;
 
 Route::view('/', 'welcome');
 
@@ -15,4 +16,6 @@ Route::middleware('auth')->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::resource('pemain', PemainController::class);
+    Route::resource('jadwal', JadwalController::class);
+    
 });

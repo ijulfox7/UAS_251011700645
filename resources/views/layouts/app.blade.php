@@ -26,10 +26,19 @@
                 </div>
                 <ul class="nav nav-pills flex-column mb-auto">
                     <li class="nav-item">
-                        <a href="{{ route('dashboard') }}" class="nav-link text-white {{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a>
+                        <a href="{{ route('dashboard') }}" class="nav-link 
+                        text-white {{ request()->routeIs('dashboard') ? 
+                        'active' : '' }}">Dashboard</a>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('pemain.index') }}" class="nav-link text-white {{ request()->routeIs('pemain.*') ? 'active' : '' }}">Data Pemain</a>
+                        <a href="{{ route('pemain.index') }}" class="nav-link 
+                        text-white {{ request()->routeIs('pemain.*') ? 
+                        'active' : '' }}">Data Pemain</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('jadwal.index') }}" class="nav-link 
+                        text-white {{ request()->routeIs('jadwal.*') ? 
+                        'active' : '' }}">Jadwal Pertandingan</a>
                     </li>
                 </ul>
                 <form method="POST" action="{{ route('logout') }}">
