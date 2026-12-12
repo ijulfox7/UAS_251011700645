@@ -6,9 +6,18 @@
     <a href="{{ route('pemain.create') }}" class="btn btn-primary">Tambah Pemain</a>
 </div>
 <div class="table-responsive bg-white p-3 shadow-sm rounded">
-    <table class="table table-bordered align-middle">
+    <table id="tabel-pemain" class="table table-bordered 
+        table-striped align-middle">
         <thead>
-            <tr><th>ID</th><th>Gambar</th><th>Nama</th><th>Cabang</th><th>Klub</th><th>Usia</th><th>Aksi</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>Gambar</th>
+                <th>Nama</th>
+                <th>Cabang</th>
+                <th>Klub</th>
+                <th>Usia</th>
+                <th>Aksi</th>
+            </tr>
         </thead>
         <tbody>
             @foreach ($pemains as $p)
@@ -34,3 +43,20 @@
     </table>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    new DataTable('#tabel-pemain', {
+        columnDefs: [{ targets: [1, 6], orderable: false, searchable: false }],
+        language: {
+            search: 'Cari:',
+            lengthMenu: 'Tampilkan _MENU_ data',
+            info: 'Menampilkan _START_ - _END_ dari _TOTAL_ data',
+            infoEmpty: 'Tidak ada data',
+            infoFiltered: '(dari _MAX_ total data)',
+            zeroRecords: 'Data tidak ditemukan',
+            emptyTable: 'Belum ada data'
+        }
+    });
+</script>
+@endpush
