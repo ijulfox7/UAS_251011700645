@@ -6,6 +6,7 @@ use App\Models\Pemain;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class PemainController extends Controller
 {
@@ -37,6 +38,15 @@ class PemainController extends Controller
     {
         return view('pemain.edit', compact('pemain'));
     }
+
+    public function pdf()
+{
+    $pemains = Pemain::orderBy('id_pemain')->get();
+
+    return Pdf::loadView('pdf.pemain', compact('pemains'))
+        ->setPaper('a4', 'portrait')
+        ->download('laporan-data-pemain.pdf');
+}
 
     public function update(Request $request, Pemain $pemain)
     {

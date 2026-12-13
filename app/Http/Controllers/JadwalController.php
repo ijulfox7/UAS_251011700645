@@ -6,6 +6,7 @@ use App\Models\Jadwal;
 use App\Models\Pemain;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class JadwalController extends Controller
 {
@@ -35,6 +36,15 @@ class JadwalController extends Controller
     {
         return view('jadwal.edit', compact('jadwal'));
     }
+
+    public function pdf()
+{
+    $jadwals = Jadwal::orderBy('tanggal')->orderBy('waktu')->get();
+
+    return Pdf::loadView('pdf.jadwal', compact('jadwals'))
+        ->setPaper('a4', 'landscape')
+        ->download('laporan-jadwal-pertandingan.pdf');
+}
 
     public function update(Request $request, Jadwal $jadwal)
     {

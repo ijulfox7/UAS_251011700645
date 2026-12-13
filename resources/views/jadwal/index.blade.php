@@ -3,7 +3,10 @@
 @section('content')
 <div class="d-flex justify-content-between mb-3">
     <h3>Jadwal Pertandingan</h3>
-    <a href="{{ route('jadwal.create') }}" class="btn btn-primary">Tambah Jadwal</a>
+    <div>
+        <a href="{{ route('jadwal.pdf') }}" class="btn btn-danger">Export PDF</a>
+        <a href="{{ route('jadwal.create') }}" class="btn btn-primary">Tambah Jadwal</a>
+    </div>
 </div>
 <div class="table-responsive bg-white p-3 shadow-sm rounded">
     <table id="tabel-jadwal" class="table table-bordered table-striped align-middle">

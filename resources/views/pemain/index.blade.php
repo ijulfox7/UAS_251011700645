@@ -3,7 +3,10 @@
 @section('content')
 <div class="d-flex justify-content-between mb-3">
     <h3>Data Pemain</h3>
+    <div>
+    <a href="{{ route('pemain.pdf') }}" class="btn btn-danger">Export PDF</a>
     <a href="{{ route('pemain.create') }}" class="btn btn-primary">Tambah Pemain</a>
+</div>
 </div>
 <div class="table-responsive bg-white p-3 shadow-sm rounded">
     <table id="tabel-pemain" class="table table-bordered 
