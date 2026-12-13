@@ -15,8 +15,15 @@
     <nav class="navbar navbar-dark bg-dark sticky-top">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">Panjat Tebing</a>
-            @auth
-                <a href="{{ route('dashboard') }}" class="btn btn-outline-light btn-sm">Dashboard</a>
+           @auth
+                @can('admin')
+                    <a href="{{ route('dashboard') }}" class="btn btn-outline-light btn-sm">Dashboard</a>
+                @else
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="btn btn-outline-light btn-sm">Logout ({{ auth()->user()->username }})</button>
+                    </form>
+                @endcan
             @else
                 <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">Login</a>
             @endauth

@@ -21,9 +21,9 @@ class AuthController extends Controller
             'required' => ':attribute wajib diisi.',
         ]);
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials + ['role' => 'admin'])) {
             $request->session()->regenerate();
-            return redirect()->intended(route('dashboard'));
+            return redirect()->intended('/dashboard');
         }
 
         return back()
@@ -31,6 +31,25 @@ class AuthController extends Controller
             ->onlyInput('username');
     }
 
+    public function loginUser(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ], [
+            'required' => ':attribute wajib diisi.',
+            'email' => 'Format email tidak valid.',
+        ]);
+
+        if (Auth::attempt($credentials + ['role' => 'user'])) {
+            $request->session()->regenerate();
+            return redirect()->route('home');
+        }
+
+        return back()
+            ->withErrors(['email' => 'Email atau password salah.'])
+            ->onlyInput('email');
+    }
     public function logout(Request $request)
     {
         Auth::logout();
